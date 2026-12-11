@@ -72,7 +72,7 @@ trait TraitCalculations
                 }
                 $this->aVItem[$nItem]['vItemCalculated'] = $value;
             }
-            if ($data->indTot == 1) {
+            if ($data['indTot'] == 1) {
                 $this->stdTot->vNFTotCalculated += $value;
             }
         }

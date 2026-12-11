@@ -870,26 +870,26 @@ final class Make
                 } else {
                     $this->calculateTtensValues2($det);
                 }
-                if (!empty($this->aIBSCBS)) {
-                    //adiciona o vItem informado ou o calculado
-                    if (!empty($this->aVItem[$item]['vItem'])) {
-                        $this->dom->addChild(
-                            $det,
-                            "vItem",
-                            $this->conditionalNumberFormatting($this->aVItem[$item]['vItem']),
-                            true,
-                            "det nItem $item Valor Total do Item da NF-e"
-                        );
-                    } else {
-                        $this->dom->addChild(
-                            $det,
-                            "vItem",
-                            $this->conditionalNumberFormatting($this->aVItem[$item]['vItemCalculated']),
-                            true,
-                            "det nItem $item Valor Total do Item da NF-e"
-                        );
-                    }
+                //                if (!empty($this->aIBSCBS)) {
+                //adiciona o vItem informado ou o calculado
+                if (!empty($this->aVItem[$item]['vItem'])) {
+                    $this->dom->addChild(
+                        $det,
+                        "vItem",
+                        $this->conditionalNumberFormatting($this->aVItem[$item]['vItem']),
+                        true,
+                        "det nItem $item Valor Total do Item da NF-e"
+                    );
+                } else {
+                    $this->dom->addChild(
+                        $det,
+                        "vItem",
+                        $this->conditionalNumberFormatting($this->aVItem[$item]['vItemCalculated']),
+                        true,
+                        "det nItem $item Valor Total do Item da NF-e"
+                    );
                 }
+                //                }
                 //DFEReferenciado => det PL_010
                 if (!empty($this->aDFeReferenciado[$item])) {
                     foreach ($this->aDFeReferenciado[$item] as $dfereferenciado) {
@@ -1333,29 +1333,29 @@ final class Make
             //existe a tag IBSCBSTot e a flagIBSCBS é true
             if (!empty($this->IBSCBSTot) && $this->flagIBSCBS) {
                 $this->addTag($total, $this->IBSCBSTot);
-                $vNFTotRecalculated = $this->reCalculateNFTotValue();
-                //add vNFTot informado ou calculado
-                if (isset($this->stdTot->vNFTot)) {
-                    if (empty($this->stdTot->vNFTot)) {
-                        $this->errors[] = "tag total - O valor de vNFTot não pode ser ZERO.";
-                    } else {
-                        $this->dom->addChild(
-                            $total,
-                            "vNFTot",
-                            $this->conditionalNumberFormatting($this->stdTot->vNFTot, 2),
-                            false,
-                            "$identificador Valor total da NF-e com IBS / CBS / IS"
-                        );
-                    }
-                } elseif (!empty($vNFTotRecalculated)) {
+            }
+            $vNFTotRecalculated = $this->reCalculateNFTotValue();
+            //add vNFTot informado ou calculado
+            if (isset($this->stdTot->vNFTot)) {
+                if (empty($this->stdTot->vNFTot)) {
+                    $this->errors[] = "tag total - O valor de vNFTot não pode ser ZERO.";
+                } else {
                     $this->dom->addChild(
                         $total,
                         "vNFTot",
-                        $this->conditionalNumberFormatting($vNFTotRecalculated, 2),
+                        $this->conditionalNumberFormatting($this->stdTot->vNFTot, 2),
                         false,
                         "$identificador Valor total da NF-e com IBS / CBS / IS"
                     );
                 }
+            } elseif (!empty($vNFTotRecalculated)) {
+                $this->dom->addChild(
+                    $total,
+                    "vNFTot",
+                    $this->conditionalNumberFormatting($vNFTotRecalculated, 2),
+                    false,
+                    "$identificador Valor total da NF-e com IBS / CBS / IS"
+                );
             }
         }
         $this->addTag($this->infNFe, $total);
